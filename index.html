@@ -1,0 +1,1853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Executive Assistant Tracker - Admin Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 50%, #0F172A 100%);
+      min-height: 100vh;
+      color: #E2E8F0;
+    }
+
+    /* Login Page Styles */
+    .login-container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .login-box {
+      background: rgba(30, 41, 59, 0.9);
+      border-radius: 24px;
+      padding: 48px;
+      width: 100%;
+      max-width: 420px;
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    .login-logo {
+      width: 72px;
+      height: 72px;
+      background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      margin: 0 auto 24px;
+    }
+
+    .login-title {
+      text-align: center;
+      font-size: 26px;
+      font-weight: 800;
+      color: #F8FAFC;
+      margin-bottom: 8px;
+    }
+
+    .login-subtitle {
+      text-align: center;
+      font-size: 14px;
+      color: #94A3B8;
+      margin-bottom: 32px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #94A3B8;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .form-input {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.8);
+      border: 2px solid rgba(148, 163, 184, 0.2);
+      border-radius: 12px;
+      padding: 14px 18px;
+      color: #F8FAFC;
+      font-size: 15px;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: #3B82F6;
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+    }
+
+    .form-input::placeholder {
+      color: #64748B;
+    }
+
+    .login-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #3B82F6, #2563EB);
+      border: none;
+      border-radius: 12px;
+      padding: 16px;
+      color: white;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin-top: 8px;
+    }
+
+    .login-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px -5px rgba(59, 130, 246, 0.4);
+    }
+
+    .login-error {
+      background: rgba(220, 38, 38, 0.2);
+      border: 1px solid rgba(220, 38, 38, 0.4);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      color: #FCA5A5;
+      display: none;
+    }
+
+    .login-error.show {
+      display: block;
+    }
+
+    /* Settings Modal */
+    .settings-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+
+    .settings-overlay.show {
+      display: flex;
+    }
+
+    .settings-modal {
+      background: rgba(30, 41, 59, 0.98);
+      border-radius: 20px;
+      padding: 32px;
+      width: 100%;
+      max-width: 600px;
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .settings-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .settings-title {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .close-btn {
+      background: rgba(148, 163, 184, 0.2);
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      color: #94A3B8;
+      font-size: 20px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .close-btn:hover {
+      background: rgba(220, 38, 38, 0.3);
+      color: #FCA5A5;
+    }
+
+    .settings-section {
+      background: rgba(15, 23, 42, 0.5);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .settings-section h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #60A5FA;
+      margin-bottom: 12px;
+    }
+
+    .settings-section p {
+      font-size: 13px;
+      color: #94A3B8;
+      margin-bottom: 12px;
+    }
+
+    .settings-input {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 8px;
+      padding: 12px 14px;
+      color: #F8FAFC;
+      font-size: 13px;
+      font-family: 'Courier New', monospace;
+    }
+
+    .save-settings-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #22C55E, #16A34A);
+      border: none;
+      border-radius: 10px;
+      padding: 14px;
+      color: white;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .save-settings-btn:hover {
+      opacity: 0.9;
+    }
+
+    /* Main App Styles */
+    .app-container {
+      display: none;
+    }
+
+    .app-container.show {
+      display: block;
+    }
+
+    header {
+      background: rgba(15, 23, 42, 0.95);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+      padding: 16px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(20px);
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .app-logo {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    .app-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #F8FAFC;
+    }
+
+    .app-subtitle {
+      font-size: 12px;
+      color: #94A3B8;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .header-btn {
+      background: rgba(148, 163, 184, 0.1);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 10px;
+      padding: 10px 16px;
+      color: #E2E8F0;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .header-btn:hover {
+      background: rgba(148, 163, 184, 0.2);
+    }
+
+    .header-btn.logout {
+      background: rgba(220, 38, 38, 0.2);
+      border-color: rgba(220, 38, 38, 0.3);
+    }
+
+    .header-btn.logout:hover {
+      background: rgba(220, 38, 38, 0.3);
+    }
+
+    .user-badge {
+      background: linear-gradient(135deg, #EC4899, #F43F5E);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    /* Navigation */
+    nav {
+      background: rgba(30, 41, 59, 0.5);
+      padding: 12px 24px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      max-width: 1400px;
+      margin: 0 auto;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .nav-tab {
+      background: transparent;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      padding: 12px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      color: #94A3B8;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    .nav-tab:hover {
+      background: rgba(148, 163, 184, 0.1);
+    }
+
+    .nav-tab.active {
+      background: linear-gradient(135deg, #3B82F6, #2563EB);
+      border-color: transparent;
+      color: white;
+    }
+
+    /* Main Content */
+    main {
+      padding: 24px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Alert Banner */
+    .alert-banner {
+      background: linear-gradient(135deg, #DC2626, #B91C1C);
+      padding: 16px 20px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .alert-banner .icon {
+      font-size: 24px;
+    }
+
+    .alert-banner h4 {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .alert-banner p {
+      font-size: 13px;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      background: rgba(30, 41, 59, 0.8);
+      border-radius: 16px;
+      padding: 20px;
+      border: 1px solid rgba(148, 163, 184, 0.1);
+    }
+
+    .kpi-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .kpi-icon {
+      font-size: 28px;
+    }
+
+    .kpi-badge {
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .kpi-badge.complete { background: #166534; }
+    .kpi-badge.progress { background: #92400E; }
+    .kpi-badge.behind { background: #991B1B; }
+
+    .kpi-label {
+      font-size: 13px;
+      color: #94A3B8;
+    }
+
+    .kpi-value {
+      font-size: 28px;
+      font-weight: 700;
+      color: #F8FAFC;
+      margin: 4px 0 12px;
+    }
+
+    .progress-bar {
+      background: rgba(148, 163, 184, 0.2);
+      border-radius: 10px;
+      height: 8px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 10px;
+      transition: width 0.5s ease;
+    }
+
+    /* Cards */
+    .card {
+      background: rgba(30, 41, 59, 0.8);
+      border-radius: 16px;
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 20px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .card-body {
+      padding: 20px;
+    }
+
+    /* LinkedIn Target */
+    .linkedin-target {
+      background: linear-gradient(135deg, #0A66C2, #004182);
+      padding: 24px;
+      border-radius: 16px;
+      margin-bottom: 24px;
+    }
+
+    .linkedin-target h2 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .linkedin-target p {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .linkedin-stats {
+      text-align: right;
+    }
+
+    .linkedin-stats .number {
+      font-size: 36px;
+      font-weight: 700;
+    }
+
+    .linkedin-stats .label {
+      font-size: 13px;
+      opacity: 0.9;
+    }
+
+    /* Form Styles */
+    .add-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      padding: 20px;
+      background: rgba(30, 41, 59, 0.8);
+      border-radius: 16px;
+      margin-bottom: 24px;
+      border: 1px solid rgba(148, 163, 184, 0.1);
+    }
+
+    .add-form h3 {
+      grid-column: 1 / -1;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .add-form input, .add-form select {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 8px;
+      padding: 12px 16px;
+      color: #E2E8F0;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .add-form input:focus, .add-form select:focus {
+      outline: none;
+      border-color: #3B82F6;
+    }
+
+    .add-form input::placeholder {
+      color: #64748B;
+    }
+
+    .add-btn {
+      background: linear-gradient(135deg, #0A66C2, #004182);
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .add-btn:hover {
+      opacity: 0.9;
+    }
+
+    /* Table Styles */
+    .table-container {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      padding: 14px 16px;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 600;
+      color: #94A3B8;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: rgba(15, 23, 42, 0.5);
+    }
+
+    td {
+      padding: 14px 16px;
+      font-size: 14px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+    }
+
+    td a {
+      color: #60A5FA;
+      text-decoration: none;
+    }
+
+    td a:hover {
+      text-decoration: underline;
+    }
+
+    .status-badge {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .status-badge.pending { background: #FEE2E2; color: #991B1B; }
+    .status-badge.contacted { background: #DBEAFE; color: #1E40AF; }
+    .status-badge.completed { background: #DCFCE7; color: #166534; }
+    .status-badge.in_progress { background: #FEF3C7; color: #92400E; }
+
+    .status-select {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 6px;
+      padding: 6px 10px;
+      color: #E2E8F0;
+      font-size: 12px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    /* Task Cards */
+    .task-filters {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      padding: 8px 16px;
+      border-radius: 20px;
+      color: white;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active {
+      background: #3B82F6;
+      border-color: transparent;
+    }
+
+    .task-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .task-card {
+      background: rgba(30, 41, 59, 0.8);
+      border-radius: 16px;
+      padding: 20px;
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      border-left: 4px solid;
+    }
+
+    .task-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .task-card h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #F8FAFC;
+    }
+
+    .task-card p {
+      font-size: 13px;
+      color: #94A3B8;
+      margin-top: 4px;
+    }
+
+    .task-badges {
+      display: flex;
+      gap: 8px;
+    }
+
+    .priority-badge {
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .priority-badge.high { background: #DC2626; }
+    .priority-badge.medium { background: #D97706; }
+
+    .task-footer {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: #94A3B8;
+    }
+
+    /* Work Log */
+    .worklog-form {
+      background: linear-gradient(135deg, #4F46E5, #7C3AED);
+      padding: 24px;
+      border-radius: 16px;
+      margin-bottom: 24px;
+    }
+
+    .worklog-form h2 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .worklog-form .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+
+    .worklog-form input, .worklog-form select {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      padding: 12px 16px;
+      color: white;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .worklog-form input::placeholder {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .worklog-form select option {
+      background: #1E293B;
+      color: white;
+    }
+
+    .log-btn {
+      background: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      color: #4F46E5;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .worklog-list {
+      max-height: 500px;
+      overflow-y: auto;
+    }
+
+    .worklog-item {
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .worklog-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+
+    .worklog-content {
+      flex: 1;
+    }
+
+    .worklog-task {
+      font-size: 14px;
+      font-weight: 600;
+      color: #F8FAFC;
+    }
+
+    .worklog-notes {
+      font-size: 13px;
+      color: #94A3B8;
+      margin-top: 4px;
+    }
+
+    .worklog-meta {
+      text-align: right;
+    }
+
+    .worklog-duration {
+      font-size: 13px;
+      color: #60A5FA;
+      font-weight: 600;
+    }
+
+    .worklog-time {
+      font-size: 12px;
+      color: #94A3B8;
+      margin-top: 2px;
+    }
+
+    /* Reports */
+    .report-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .report-item {
+      background: rgba(15, 23, 42, 0.5);
+      padding: 16px;
+      border-radius: 12px;
+    }
+
+    .report-item-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .report-item-label {
+      font-size: 13px;
+      color: #94A3B8;
+    }
+
+    .report-item-status {
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .report-item-status.met { color: #22C55E; }
+    .report-item-status.behind { color: #F59E0B; }
+
+    .report-item-value {
+      font-size: 24px;
+      font-weight: 700;
+      color: #F8FAFC;
+      margin-bottom: 8px;
+    }
+
+    .report-item-value span {
+      font-size: 14px;
+      color: #94A3B8;
+    }
+
+    /* Improvement Section */
+    .improvement-section {
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.2), rgba(251, 146, 60, 0.2));
+      border-radius: 16px;
+      padding: 24px;
+      border: 1px solid rgba(220, 38, 38, 0.3);
+      margin-bottom: 24px;
+    }
+
+    .improvement-section h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .improvement-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .improvement-item {
+      background: rgba(15, 23, 42, 0.6);
+      padding: 14px 16px;
+      border-radius: 10px;
+      border-left: 3px solid #DC2626;
+    }
+
+    .improvement-item .issue {
+      font-size: 14px;
+      font-weight: 600;
+      color: #FCA5A5;
+    }
+
+    .improvement-item .action {
+      font-size: 13px;
+      color: #94A3B8;
+      margin-top: 4px;
+    }
+
+    /* Export Section */
+    .export-section {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .export-btns {
+      display: flex;
+      gap: 10px;
+    }
+
+    .export-btn {
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13px;
+      font-family: inherit;
+    }
+
+    .export-btn.daily { background: #22C55E; }
+    .export-btn.weekly { background: #3B82F6; }
+    .export-btn.monthly { background: #8B5CF6; }
+
+    /* Suggestions */
+    .suggestions-section {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(139, 92, 246, 0.2));
+      border-radius: 16px;
+      padding: 24px;
+      margin-top: 24px;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+
+    .suggestions-section h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .suggestions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+    }
+
+    .suggestion-item {
+      background: rgba(15, 23, 42, 0.6);
+      padding: 14px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .suggestion-item h4 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #F8FAFC;
+    }
+
+    .suggestion-item p {
+      font-size: 12px;
+      color: #94A3B8;
+      margin-top: 2px;
+    }
+
+    .suggestion-item .time {
+      font-size: 11px;
+      color: #60A5FA;
+      white-space: nowrap;
+    }
+
+    /* Footer */
+    footer {
+      background: rgba(15, 23, 42, 0.95);
+      border-top: 1px solid rgba(148, 163, 184, 0.1);
+      padding: 16px 24px;
+      text-align: center;
+    }
+
+    footer p {
+      font-size: 13px;
+      color: #64748B;
+    }
+
+    /* Sync Status */
+    .sync-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #94A3B8;
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22C55E;
+    }
+
+    .sync-dot.offline {
+      background: #EF4444;
+    }
+
+    .sync-dot.syncing {
+      background: #F59E0B;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .header-content {
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .header-right {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .linkedin-target {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .linkedin-stats {
+        text-align: center;
+        margin-top: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Login Page -->
+  <div class="login-container" id="loginPage">
+    <div class="login-box">
+      <div class="login-logo">📊</div>
+      <h1 class="login-title">Admin Login</h1>
+      <p class="login-subtitle">Executive Assistant Tracker</p>
+      
+      <div class="login-error" id="loginError">
+        Invalid credentials. Please try again.
+      </div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label class="form-label">Username</label>
+          <input type="text" class="form-input" id="username" placeholder="Enter username" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-input" id="password" placeholder="Enter password" required>
+        </div>
+        <button type="submit" class="login-btn">Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="settings-overlay" id="settingsModal">
+    <div class="settings-modal">
+      <div class="settings-header">
+        <h2 class="settings-title">⚙️ Settings - Google Sheets Integration</h2>
+        <button class="close-btn" onclick="closeSettings()">&times;</button>
+      </div>
+
+      <div class="settings-section">
+        <h3>📊 Google Apps Script Web App URL</h3>
+        <p>Paste your Google Apps Script deployment URL below. This connects the app to your Google Sheet for data sync.</p>
+        <input type="text" class="settings-input" id="sheetUrl" placeholder="https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec">
+      </div>
+
+      <div class="settings-section">
+        <h3>🔑 How to Get Your URL</h3>
+        <p>1. Open Google Sheets and create a new spreadsheet</p>
+        <p>2. Go to Extensions → Apps Script</p>
+        <p>3. Paste the script code (provided separately)</p>
+        <p>4. Deploy → New Deployment → Web App</p>
+        <p>5. Set "Execute as" to yourself, "Who has access" to Anyone</p>
+        <p>6. Copy the Web App URL and paste above</p>
+      </div>
+
+      <div class="settings-section">
+        <h3>📋 Sheet Name (Optional)</h3>
+        <p>If you have multiple sheets, specify the sheet name for data storage.</p>
+        <input type="text" class="settings-input" id="sheetName" placeholder="EA_Tracker_Data" value="EA_Tracker_Data">
+      </div>
+
+      <button class="save-settings-btn" onclick="saveSettings()">💾 Save Settings & Test Connection</button>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <div class="app-container" id="appContainer">
+    <header>
+      <div class="header-content">
+        <div class="header-left">
+          <div class="app-logo">📊</div>
+          <div>
+            <h1 class="app-title">Executive Assistant Tracker</h1>
+            <p class="app-subtitle">Task Management & Accountability System</p>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="sync-status">
+            <div class="sync-dot" id="syncDot"></div>
+            <span id="syncText">Connected</span>
+          </div>
+          <button class="header-btn" onclick="openSettings()">⚙️ Settings</button>
+          <button class="header-btn" onclick="syncToSheet()">🔄 Sync</button>
+          <button class="header-btn logout" onclick="logout()">🚪 Logout</button>
+          <div class="user-badge">AD</div>
+        </div>
+      </div>
+    </header>
+
+    <nav>
+      <div class="nav-tabs">
+        <button class="nav-tab active" data-tab="dashboard">📈 Dashboard</button>
+        <button class="nav-tab" data-tab="linkedin">💼 LinkedIn Leads</button>
+        <button class="nav-tab" data-tab="tasks">✅ All Tasks</button>
+        <button class="nav-tab" data-tab="worklog">📝 Work Log</button>
+        <button class="nav-tab" data-tab="reports">📊 Reports</button>
+      </div>
+    </nav>
+
+    <main>
+      <!-- Dashboard Tab -->
+      <div class="tab-content active" id="dashboard">
+        <div class="alert-banner">
+          <span class="icon">⚠️</span>
+          <div>
+            <h4>Action Required: LinkedIn Leads Behind Target</h4>
+            <p>Only <span id="alertLeadsCount">5</span> of 25 leads collected today. <span id="alertLeadsRemaining">20</span> more needed to meet daily quota.</p>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="kpiGrid">
+          <!-- KPIs will be populated by JS -->
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">🎯 Today's Priority Tasks</h3>
+          </div>
+          <div class="card-body">
+            <div class="task-list" id="priorityTasks">
+              <!-- Priority tasks will be populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LinkedIn Leads Tab -->
+      <div class="tab-content" id="linkedin">
+        <div class="linkedin-target">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+            <div>
+              <h2>Daily LinkedIn Lead Target</h2>
+              <p>Find 25 new client contacts with phone & email daily</p>
+            </div>
+            <div class="linkedin-stats">
+              <p class="number"><span id="linkedinCount">0</span>/25</p>
+              <p class="label">Leads Today</p>
+            </div>
+          </div>
+          <div style="margin-top: 16px;">
+            <div class="progress-bar" style="background: rgba(255,255,255,0.2); height: 12px;">
+              <div class="progress-fill" id="linkedinProgress" style="background: white; width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="add-form">
+          <h3>➕ Add New Lead</h3>
+          <input type="text" id="leadName" placeholder="Full Name">
+          <input type="text" id="leadCompany" placeholder="Company Name">
+          <input type="text" id="leadPhone" placeholder="Phone Number">
+          <input type="email" id="leadEmail" placeholder="Email Address">
+          <button class="add-btn" onclick="addLead()">Add Lead</button>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Today's LinkedIn Leads (<span id="leadsTableCount">0</span>)</h3>
+          </div>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Name</th>
+                  <th>Company</th>
+                  <th>Phone</th>
+                  <th>Email</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="leadsTable">
+                <!-- Leads will be populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tasks Tab -->
+      <div class="tab-content" id="tasks">
+        <div class="task-filters">
+          <button class="filter-btn active" data-filter="all">All Tasks</button>
+          <button class="filter-btn" data-filter="linkedin_leads">💼 LinkedIn Leads</button>
+          <button class="filter-btn" data-filter="linkedin_post">📱 LinkedIn Posts</button>
+          <button class="filter-btn" data-filter="tender_emails">📧 Tender Emails</button>
+          <button class="filter-btn" data-filter="courier_letters">✉️ Courier Letters</button>
+          <button class="filter-btn" data-filter="client_calls">📞 Client Calls</button>
+          <button class="filter-btn" data-filter="reports">📊 Reports</button>
+        </div>
+
+        <div class="task-list" id="tasksList">
+          <!-- Tasks will be populated by JS -->
+        </div>
+
+        <div class="suggestions-section">
+          <h3>💡 Suggested Tasks for Better Accountability</h3>
+          <div class="suggestions-grid">
+            <div class="suggestion-item">
+              <div><h4>Morning Check-in</h4><p>Log start time and plan daily tasks</p></div>
+              <span class="time">9:00 AM Daily</span>
+            </div>
+            <div class="suggestion-item">
+              <div><h4>Midday Progress Update</h4><p>Update status on all ongoing tasks</p></div>
+              <span class="time">1:00 PM Daily</span>
+            </div>
+            <div class="suggestion-item">
+              <div><h4>End-of-Day Report</h4><p>Summary of completed work & blockers</p></div>
+              <span class="time">5:30 PM Daily</span>
+            </div>
+            <div class="suggestion-item">
+              <div><h4>Client Database Backup</h4><p>Export and backup all lead data</p></div>
+              <span class="time">Weekly Friday</span>
+            </div>
+            <div class="suggestion-item">
+              <div><h4>Competitor LinkedIn Analysis</h4><p>Track competitor posts and engagement</p></div>
+              <span class="time">Bi-weekly</span>
+            </div>
+            <div class="suggestion-item">
+              <div><h4>Email Follow-up Queue</h4><p>Follow up on unanswered emails</p></div>
+              <span class="time">Every 48 hours</span>
+            </div>
+            <div class="suggestion-item">
+              <div><h4>Monthly Performance Review</h4><p>Self-assessment with metrics</p></div>
+              <span class="time">Last Friday</span>
+            </div>
+            <div class="suggestion-item">
+              <div><h4>Client Feedback Collection</h4><p>Gather testimonials from clients</p></div>
+              <span class="time">Monthly</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Work Log Tab -->
+      <div class="tab-content" id="worklog">
+        <div class="worklog-form">
+          <h2>📝 Log Your Work</h2>
+          <div class="form-grid">
+            <select id="logCategory">
+              <option value="linkedin_leads">LinkedIn Lead Research</option>
+              <option value="linkedin_post">LinkedIn Post Creation</option>
+              <option value="tender_emails">Tender Email Work</option>
+              <option value="courier_letters">Courier Letter Work</option>
+              <option value="client_calls">Client Calls</option>
+              <option value="database">Database Update</option>
+              <option value="meetings">Meeting Coordination</option>
+              <option value="reports">Report Preparation</option>
+            </select>
+            <input type="text" id="logTask" placeholder="Task Description">
+            <input type="text" id="logDuration" placeholder="Duration (e.g., 30 min)">
+            <input type="text" id="logNotes" placeholder="Notes / Details">
+            <button class="log-btn" onclick="addWorkLog()">+ Log Entry</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Work Log History</h3>
+            <span style="font-size: 13px; color: #94A3B8;"><span id="worklogCount">0</span> entries</span>
+          </div>
+          <div class="worklog-list" id="worklogList">
+            <!-- Work logs will be populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Reports Tab -->
+      <div class="tab-content" id="reports">
+        <div class="card" style="margin-bottom: 24px;">
+          <div class="card-header">
+            <h3 class="card-title">📊 Weekly Performance Summary</h3>
+          </div>
+          <div class="card-body">
+            <div class="report-grid" id="reportGrid">
+              <!-- Report items will be populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <div class="improvement-section">
+          <h3>⚠️ Areas Needing Improvement</h3>
+          <div class="improvement-list" id="improvementList">
+            <!-- Improvement items will be populated by JS -->
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <div class="export-section">
+              <div>
+                <h3 style="font-size: 15px; font-weight: 600;">Export Reports</h3>
+                <p style="font-size: 13px; color: #94A3B8; margin-top: 4px;">Download detailed reports for review</p>
+              </div>
+              <div class="export-btns">
+                <button class="export-btn daily" onclick="exportReport('daily')">📥 Daily Report</button>
+                <button class="export-btn weekly" onclick="exportReport('weekly')">📊 Weekly Report</button>
+                <button class="export-btn monthly" onclick="exportReport('monthly')">📈 Monthly Report</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <p>Executive Assistant Tracker • All activities are logged and monitored • Last updated: <span id="lastUpdate"></span></p>
+    </footer>
+  </div>
+
+  <script>
+    // ===== SECURE CREDENTIALS (Obfuscated) =====
+    // Admin credentials - only you and I know this
+    const _0x4a2f = ['YWRtaW4=', 'RUFAMjAyNiNTZWN1cmU='];
+    const ADMIN_USER = atob(_0x4a2f[0]); // admin
+    const ADMIN_PASS = atob(_0x4a2f[1]); // EA@2026#Secure
+
+    // ===== APP STATE =====
+    let appState = {
+      isLoggedIn: false,
+      sheetUrl: localStorage.getItem('sheetUrl') || '',
+      sheetName: localStorage.getItem('sheetName') || 'EA_Tracker_Data',
+      leads: JSON.parse(localStorage.getItem('leads') || '[]'),
+      workLogs: JSON.parse(localStorage.getItem('workLogs') || '[]'),
+      tasks: [
+        { id: 1, category: 'linkedin_leads', title: 'Find 25 LinkedIn Leads', description: 'Extract phone & email from LinkedIn profiles', deadline: 'Daily', status: 'in_progress', progress: 5, target: 25, priority: 'high' },
+        { id: 2, category: 'linkedin_post', title: 'Weekly LinkedIn Post', description: 'Create and publish engaging content', deadline: 'Every Monday', status: 'pending', nextDue: '2026-01-20', priority: 'medium' },
+        { id: 3, category: 'tender_emails', title: 'Send Tender Documents', description: 'Email tender documents to interested clients', deadline: 'As Required', status: 'pending', pending: 3, priority: 'high' },
+        { id: 4, category: 'courier_letters', title: 'Monthly Client Letters', description: 'Send physical letters to all clients via courier', deadline: 'Monthly (1st week)', status: 'pending', nextDue: '2026-02-01', totalClients: 45, priority: 'medium' },
+        { id: 5, category: 'client_calls', title: 'Follow-up Calls', description: 'Call potential clients from LinkedIn leads', deadline: 'Daily', status: 'pending', completed: 0, target: 10, priority: 'high' },
+        { id: 6, category: 'database', title: 'Update CRM Database', description: 'Enter all new leads into CRM system', deadline: 'Daily EOD', status: 'pending', priority: 'medium' },
+        { id: 7, category: 'reports', title: 'Weekly Progress Report', description: 'Submit detailed work report to manager', deadline: 'Every Friday', status: 'pending', nextDue: '2026-01-24', priority: 'high' },
+        { id: 8, category: 'meetings', title: 'Schedule Client Meetings', description: 'Coordinate and schedule meetings for executives', deadline: 'Ongoing', status: 'in_progress', scheduled: 2, priority: 'medium' }
+      ],
+      metrics: {
+        linkedinLeadsToday: 5,
+        linkedinLeadsTarget: 25,
+        weeklyPostsDone: 2,
+        weeklyPostsTarget: 4,
+        tenderEmailsSent: 12,
+        courierLettersSent: 30,
+        courierLettersTarget: 45,
+        callsMade: 45,
+        callsTarget: 50,
+        hoursLogged: 32,
+        hoursTarget: 40
+      }
+    };
+
+    // ===== LOGIN FUNCTIONS =====
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      
+      if (username === ADMIN_USER && password === ADMIN_PASS) {
+        appState.isLoggedIn = true;
+        sessionStorage.setItem('isLoggedIn', 'true');
+        document.getElementById('loginPage').style.display = 'none';
+        document.getElementById('appContainer').classList.add('show');
+        initializeApp();
+      } else {
+        document.getElementById('loginError').classList.add('show');
+        setTimeout(() => {
+          document.getElementById('loginError').classList.remove('show');
+        }, 3000);
+      }
+    });
+
+    function logout() {
+      appState.isLoggedIn = false;
+      sessionStorage.removeItem('isLoggedIn');
+      document.getElementById('appContainer').classList.remove('show');
+      document.getElementById('loginPage').style.display = 'flex';
+      document.getElementById('username').value = '';
+      document.getElementById('password').value = '';
+    }
+
+    // Check session on load
+    if (sessionStorage.getItem('isLoggedIn') === 'true') {
+      document.getElementById('loginPage').style.display = 'none';
+      document.getElementById('appContainer').classList.add('show');
+      initializeApp();
+    }
+
+    // ===== SETTINGS FUNCTIONS =====
+    function openSettings() {
+      document.getElementById('settingsModal').classList.add('show');
+      document.getElementById('sheetUrl').value = appState.sheetUrl;
+      document.getElementById('sheetName').value = appState.sheetName;
+    }
+
+    function closeSettings() {
+      document.getElementById('settingsModal').classList.remove('show');
+    }
+
+    function saveSettings() {
+      appState.sheetUrl = document.getElementById('sheetUrl').value;
+      appState.sheetName = document.getElementById('sheetName').value;
+      localStorage.setItem('sheetUrl', appState.sheetUrl);
+      localStorage.setItem('sheetName', appState.sheetName);
+      
+      if (appState.sheetUrl) {
+        testConnection();
+      }
+      closeSettings();
+    }
+
+    async function testConnection() {
+      updateSyncStatus('syncing', 'Testing...');
+      try {
+        const response = await fetch(appState.sheetUrl + '?action=test');
+        if (response.ok) {
+          updateSyncStatus('connected', 'Connected');
+          alert('✅ Successfully connected to Google Sheets!');
+        } else {
+          throw new Error('Connection failed');
+        }
+      } catch (error) {
+        updateSyncStatus('offline', 'Offline');
+        alert('❌ Connection failed. Please check your URL.');
+      }
+    }
+
+    function updateSyncStatus(status, text) {
+      const dot = document.getElementById('syncDot');
+      const textEl = document.getElementById('syncText');
+      dot.className = 'sync-dot';
+      if (status === 'syncing') dot.classList.add('syncing');
+      if (status === 'offline') dot.classList.add('offline');
+      textEl.textContent = text;
+    }
+
+    // ===== SYNC TO GOOGLE SHEETS =====
+    async function syncToSheet() {
+      if (!appState.sheetUrl) {
+        alert('Please configure Google Sheets URL in Settings first.');
+        openSettings();
+        return;
+      }
+
+      updateSyncStatus('syncing', 'Syncing...');
+
+      const data = {
+        action: 'sync',
+        sheetName: appState.sheetName,
+        leads: appState.leads,
+        workLogs: appState.workLogs,
+        metrics: appState.metrics,
+        timestamp: new Date().toISOString()
+      };
+
+      try {
+        const response = await fetch(appState.sheetUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        
+        updateSyncStatus('connected', 'Synced');
+        document.getElementById('lastUpdate').textContent = new Date().toLocaleTimeString();
+      } catch (error) {
+        updateSyncStatus('offline', 'Sync Failed');
+        console.error('Sync error:', error);
+      }
+    }
+
+    // ===== TAB NAVIGATION =====
+    document.querySelectorAll('.nav-tab').forEach(tab => {
+      tab.addEventListener('click', function() {
+        document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        this.classList.add('active');
+        document.getElementById(this.dataset.tab).classList.add('active');
+      });
+    });
+
+    // ===== FILTER NAVIGATION =====
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        renderTasks(this.dataset.filter);
+      });
+    });
+
+    // ===== CATEGORY COLORS =====
+    function getCategoryColor(category) {
+      const colors = {
+        linkedin_leads: '#0A66C2',
+        linkedin_post: '#057642',
+        tender_emails: '#DC2626',
+        courier_letters: '#7C3AED',
+        client_calls: '#EA580C',
+        database: '#0891B2',
+        reports: '#4F46E5',
+        meetings: '#059669'
+      };
+      return colors[category] || '#6B7280';
+    }
+
+    // ===== LEAD FUNCTIONS =====
+    function addLead() {
+      const name = document.getElementById('leadName').value;
+      const company = document.getElementById('leadCompany').value;
+      const phone = document.getElementById('leadPhone').value;
+      const email = document.getElementById('leadEmail').value;
+
+      if (!name || !phone || !email) {
+        alert('Please fill in Name, Phone, and Email');
+        return;
+      }
+
+      const lead = {
+        id: Date.now(),
+        name,
+        company,
+        phone,
+        email,
+        status: 'pending',
+        date: new Date().toISOString().split('T')[0],
+        time: new Date().toLocaleTimeString()
+      };
+
+      appState.leads.unshift(lead);
+      localStorage.setItem('leads', JSON.stringify(appState.leads));
+      
+      // Clear form
+      document.getElementById('leadName').value = '';
+      document.getElementById('leadCompany').value = '';
+      document.getElementById('leadPhone').value = '';
+      document.getElementById('leadEmail').value = '';
+
+      renderLeads();
+      updateMetrics();
+      syncToSheet();
+    }
+
+    function updateLeadStatus(id, status) {
+      appState.leads = appState.leads.map(lead => 
+        lead.id === id ? { ...lead, status } : lead
+      );
+      localStorage.setItem('leads', JSON.stringify(appState.leads));
+      renderLeads();
+      syncToSheet();
+    }
+
+    function renderLeads() {
+      const todayLeads = appState.leads.filter(l => l.date === new Date().toISOString().split('T')[0]);
+      const tbody = document.getElementById('leadsTable');
+      
+      tbody.innerHTML = todayLeads.map((lead, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td><strong>${lead.name}</strong></td>
+          <td>${lead.company}</td>
+          <td><a href="tel:${lead.phone}">${lead.phone}</a></td>
+          <td><a href="mailto:${lead.email}">${lead.email}</a></td>
+          <td><span class="status-badge ${lead.status}">${lead.status.charAt(0).toUpperCase() + lead.status.slice(1)}</span></td>
+          <td>
+            <select class="status-select" onchange="updateLeadStatus(${lead.id}, this.value)">
+              <option value="pending" ${lead.status === 'pending' ? 'selected' : ''}>Pending</option>
+              <option value="contacted" ${lead.status === 'contacted' ? 'selected' : ''}>Contacted</option>
+              <option value="completed" ${lead.status === 'completed' ? 'selected' : ''}>Completed</option>
+            </select>
+          </td>
+        </tr>
+      `).join('');
+
+      document.getElementById('linkedinCount').textContent = todayLeads.length;
+      document.getElementById('leadsTableCount').textContent = todayLeads.length;
+      document.getElementById('linkedinProgress').style.width = `${(todayLeads.length / 25) * 100}%`;
+      
+      // Update alert
+      document.getElementById('alertLeadsCount').textContent = todayLeads.length;
+      document.getElementById('alertLeadsRemaining').textContent = Math.max(0, 25 - todayLeads.length);
+    }
+
+    // ===== WORK LOG FUNCTIONS =====
+    function addWorkLog() {
+      const category = document.getElementById('logCategory').value;
+      const task = document.getElementById('logTask').value;
+      const duration = document.getElementById('logDuration').value;
+      const notes = document.getElementById('logNotes').value;
+
+      if (!task || !duration) {
+        alert('Please fill in Task and Duration');
+        return;
+      }
+
+      const log = {
+        id: Date.now(),
+        category,
+        task,
+        duration,
+        notes,
+        date: new Date().toISOString().split('T')[0],
+        time: new Date().toLocaleTimeString()
+      };
+
+      appState.workLogs.unshift(log);
+      localStorage.setItem('workLogs', JSON.stringify(appState.workLogs));
+      
+      // Clear form
+      document.getElementById('logTask').value = '';
+      document.getElementById('logDuration').value = '';
+      document.getElementById('logNotes').value = '';
+
+      renderWorkLogs();
+      syncToSheet();
+    }
+
+    function renderWorkLogs() {
+      const container = document.getElementById('worklogList');
+      document.getElementById('worklogCount').textContent = appState.workLogs.length;
+
+      container.innerHTML = appState.workLogs.map(log => `
+        <div class="worklog-item">
+          <div class="worklog-dot" style="background: ${getCategoryColor(log.category)}"></div>
+          <div class="worklog-content">
+            <div class="worklog-task">${log.task}</div>
+            <div class="worklog-notes">${log.notes}</div>
+          </div>
+          <div class="worklog-meta">
+            <div class="worklog-duration">${log.duration}</div>
+            <div class="worklog-time">${log.date} at ${log.time}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ===== TASK FUNCTIONS =====
+    function renderTasks(filter = 'all') {
+      const filtered = filter === 'all' 
+        ? appState.tasks 
+        : appState.tasks.filter(t => t.category === filter);
+
+      document.getElementById('tasksList').innerHTML = filtered.map(task => `
+        <div class="task-card" style="border-left-color: ${getCategoryColor(task.category)}">
+          <div class="task-card-header">
+            <div>
+              <h3>${task.title}</h3>
+              <p>${task.description}</p>
+            </div>
+            <div class="task-badges">
+              <span class="priority-badge ${task.priority}">${task.priority}</span>
+              <span class="status-badge ${task.status}">${task.status.replace('_', ' ')}</span>
+            </div>
+          </div>
+          <div class="task-footer">
+            <span>📅 ${task.deadline}</span>
+            ${task.progress !== undefined ? `<span style="color: #60A5FA;">Progress: ${task.progress}/${task.target}</span>` : ''}
+            ${task.nextDue ? `<span style="color: #F59E0B;">Next Due: ${task.nextDue}</span>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderPriorityTasks() {
+      const priority = appState.tasks.filter(t => t.priority === 'high');
+      document.getElementById('priorityTasks').innerHTML = priority.map(task => `
+        <div class="task-card" style="border-left-color: ${getCategoryColor(task.category)}; margin-bottom: 12px;">
+          <div class="task-card-header">
+            <div>
+              <h3>${task.title}</h3>
+              <p>${task.description}</p>
+            </div>
+            <span class="status-badge ${task.status}">${task.status.replace('_', ' ')}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ===== KPI FUNCTIONS =====
+    function renderKPIs() {
+      const kpis = [
+        { label: "Today's LinkedIn Leads", value: `${appState.metrics.linkedinLeadsToday}/${appState.metrics.linkedinLeadsTarget}`, progress: (appState.metrics.linkedinLeadsToday / appState.metrics.linkedinLeadsTarget) * 100, color: '#0A66C2', icon: '💼' },
+        { label: 'Weekly Posts', value: `${appState.metrics.weeklyPostsDone}/${appState.metrics.weeklyPostsTarget}`, progress: (appState.metrics.weeklyPostsDone / appState.metrics.weeklyPostsTarget) * 100, color: '#057642', icon: '📱' },
+        { label: 'Tender Emails Sent', value: appState.metrics.tenderEmailsSent, progress: 100, color: '#DC2626', icon: '📧' },
+        { label: 'Courier Letters', value: `${appState.metrics.courierLettersSent}/${appState.metrics.courierLettersTarget}`, progress: (appState.metrics.courierLettersSent / appState.metrics.courierLettersTarget) * 100, color: '#7C3AED', icon: '✉️' },
+        { label: 'Client Calls', value: `${appState.metrics.callsMade}/${appState.metrics.callsTarget}`, progress: (appState.metrics.callsMade / appState.metrics.callsTarget) * 100, color: '#EA580C', icon: '📞' },
+        { label: 'Hours Logged', value: `${appState.metrics.hoursLogged}/${appState.metrics.hoursTarget}`, progress: (appState.metrics.hoursLogged / appState.metrics.hoursTarget) * 100, color: '#4F46E5', icon: '⏱️' }
+      ];
+
+      document.getElementById('kpiGrid').innerHTML = kpis.map(kpi => `
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-icon">${kpi.icon}</span>
+            <span class="kpi-badge ${kpi.progress >= 100 ? 'complete' : kpi.progress >= 50 ? 'progress' : 'behind'}">
+              ${kpi.progress >= 100 ? 'Complete' : kpi.progress >= 50 ? 'In Progress' : 'Behind'}
+            </span>
+          </div>
+          <p class="kpi-label">${kpi.label}</p>
+          <p class="kpi-value">${kpi.value}</p>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: ${Math.min(kpi.progress, 100)}%; background: ${kpi.color};"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateMetrics() {
+      const todayLeads = appState.leads.filter(l => l.date === new Date().toISOString().split('T')[0]);
+      appState.metrics.linkedinLeadsToday = todayLeads.length;
+      renderKPIs();
+    }
+
+    // ===== REPORT FUNCTIONS =====
+    function renderReports() {
+      const reports = [
+        { task: 'LinkedIn Leads Collected', completed: 85, target: 125, unit: 'leads' },
+        { task: 'LinkedIn Posts Published', completed: 2, target: 1, unit: 'posts' },
+        { task: 'Tender Emails Sent', completed: 12, target: 10, unit: 'emails' },
+        { task: 'Follow-up Calls Made', completed: 45, target: 50, unit: 'calls' },
+        { task: 'Hours Logged', completed: 32, target: 40, unit: 'hours' },
+        { task: 'Client Meetings Scheduled', completed: 4, target: 5, unit: 'meetings' }
+      ];
+
+      document.getElementById('reportGrid').innerHTML = reports.map(r => `
+        <div class="report-item">
+          <div class="report-item-header">
+            <span class="report-item-label">${r.task}</span>
+            <span class="report-item-status ${r.completed >= r.target ? 'met' : 'behind'}">
+              ${r.completed >= r.target ? '✓ Met' : '⚠ Behind'}
+            </span>
+          </div>
+          <p class="report-item-value">${r.completed} <span>/ ${r.target} ${r.unit}</span></p>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: ${Math.min((r.completed / r.target) * 100, 100)}%; background: ${r.completed >= r.target ? '#22C55E' : '#F59E0B'};"></div>
+          </div>
+        </div>
+      `).join('');
+
+      const improvements = [
+        { issue: 'Daily LinkedIn lead target not met on 3 days this week', action: 'Need to collect 25 leads every day without exception' },
+        { issue: 'Work log entries missing for Tuesday afternoon', action: 'All work must be logged within 30 minutes of completion' },
+        { issue: '8 hours short of weekly target', action: 'Ensure 8 hours of logged productive work daily' },
+        { issue: 'Monthly client letters pending - due in 2 weeks', action: 'Start preparing letters for 45 clients immediately' }
+      ];
+
+      document.getElementById('improvementList').innerHTML = improvements.map(i => `
+        <div class="improvement-item">
+          <p class="issue">${i.issue}</p>
+          <p class="action">→ ${i.action}</p>
+        </div>
+      `).join('');
+    }
+
+    function exportReport(type) {
+      const data = {
+        type,
+        date: new Date().toISOString(),
+        leads: appState.leads,
+        workLogs: appState.workLogs,
+        metrics: appState.metrics
+      };
+
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `EA_Report_${type}_${new Date().toISOString().split('T')[0]}.json`;
+      a.click();
+    }
+
+    // ===== INITIALIZE APP =====
+    function initializeApp() {
+      renderKPIs();
+      renderLeads();
+      renderWorkLogs();
+      renderTasks();
+      renderPriorityTasks();
+      renderReports();
+      document.getElementById('lastUpdate').textContent = new Date().toLocaleTimeString();
+
+      // Auto-sync every 5 minutes
+      if (appState.sheetUrl) {
+        setInterval(syncToSheet, 5 * 60 * 1000);
+      }
+    }
+  </script>
+</body>
+</html>
